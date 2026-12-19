@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circle Geometry Calculator</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#17233b}main{max-width:720px;margin:40px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0002}label{display:block;margin:14px 0 6px;font-weight:650}input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b8c4d6;border-radius:9px}button{margin-top:18px;padding:12px 18px;border:0;border-radius:9px;background:#1456c8;color:#fff;font-weight:700;cursor:pointer}#out{margin-top:20px;padding:16px;background:#eaf1ff;border-radius:10px;line-height:1.7}.note{color:#52627c}</style>
+</head>
+<body><main>
+<h1>Circle Geometry Calculator</h1>
+<p>Enter a radius to find the diameter, circumference and area of a circle.</p>
+<label>Radius <input id="r" type="number" step="any" value="7"></label>
+<button id="go">Calculate</button>
+<div id="out" aria-live="polite"></div>
+<p class="note">Diameter = 2r · Circumference = 2πr · Area = πr²</p>
+</main>
+<script>
+document.getElementById('go').onclick=()=>{const r=parseFloat(document.getElementById('r').value);document.getElementById('out').innerHTML=r>0?`Diameter = <strong>${(2*r).toFixed(4)}</strong><br>Circumference = <strong>${(2*Math.PI*r).toFixed(4)}</strong><br>Area = <strong>${(Math.PI*r*r).toFixed(4)}</strong> square units`:'Please enter a positive radius.';};
+document.getElementById('go').click();
+</script></body></html>
